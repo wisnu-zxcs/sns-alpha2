@@ -41,6 +41,10 @@ npm run db:migrate
 
 AI-builder path (sandbox without direct database access): apply the SQL file through the Neon connector inside a transaction on the `vercel-dev` branch, verify, repeat on `production`, then insert the migration into `drizzle.__drizzle_migrations` with `hash` = SHA-256 of the SQL file contents and `created_at` = the `when` value from `src/db/migrations/meta/_journal.json`. This keeps `npm run db:migrate` a safe no-op afterwards.
 
+## Content seed
+
+Content lives in `src/content/curriculum`. After changing it, run `npm run content:seed` to regenerate `src/db/seed/0001_curriculum_seed.sql` and commit the result; a test fails if the file is stale. The seed is idempotent (upserts, link tables rebuilt) and never touches learner data. Apply it after the migration, using the same route as migrations (Neon connector in a transaction on `vercel-dev`, verify, then `production`). Removing content from the catalog does not delete database rows; retire rows in a reviewed migration.
+
 ## Backup and restore
 
 - Neon keeps point-in-time history for the project's retention window (currently 6 hours, set in Neon). Longer protection needs snapshots.

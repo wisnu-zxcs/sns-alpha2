@@ -1,4 +1,10 @@
+import Link from "next/link";
+import { catalog } from "@/content/curriculum";
 import { appVersion, currentPhase } from "@/lib/version";
+import { curriculumTree } from "@/modules/curriculum/queries";
+import { lessonSlug } from "@/modules/curriculum/slug";
+
+const firstLesson = curriculumTree(catalog)[0].modules[0].units[0].lessons[0];
 
 function Card({
   title,
@@ -29,28 +35,26 @@ export default function HomePage() {
       </header>
 
       <div className="rounded-2xl border border-line bg-info-bg p-4 text-sm text-info-ink">
-        <p className="font-semibold">ℹ Foundation build · v{appVersion}</p>
+        <p className="font-semibold">ℹ Early build · v{appVersion}</p>
         <p>
-          SNS is being built in tested stages. You are on {currentPhase}. The
-          learning areas below are planned and are not available yet, so
-          nothing here shows progress that does not exist.
+          SNS is being built in tested stages. You are on {currentPhase}. You
+          can read the beginner path, but exercises and progress tracking do
+          not exist yet, so nothing here shows progress that does not exist.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Card title="Continue learning">
           <p>
-            No lessons yet. The curriculum and first beginner path arrive in
-            Phase 1–2.
+            Start at the beginning of the beginner path. Your place is not
+            saved yet; that arrives with the learning loop in Phase 2.
           </p>
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            className="min-h-11 cursor-not-allowed rounded-xl bg-surface-2 px-4 py-2 text-ink-muted"
+          <Link
+            href={`/learn/${lessonSlug(firstLesson.id)}`}
+            className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-hover"
           >
-            Planned · Phase 2
-          </button>
+            Open: {firstLesson.title}
+          </Link>
         </Card>
         <Card title="Current stage">
           <p>
@@ -73,6 +77,8 @@ export default function HomePage() {
         <ul className="list-inside list-disc space-y-1">
           <li>Owner-only sign-in (public sign-up is closed)</li>
           <li>Your display preferences, saved in your database</li>
+          <li>A small beginner path with prerequisite-aware lessons</li>
+          <li>Honest content status labels and a competency map</li>
           <li>Version history under About &amp; Changelog</li>
         </ul>
       </Card>

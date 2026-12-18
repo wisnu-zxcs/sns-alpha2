@@ -1,9 +1,13 @@
 import { eq } from "drizzle-orm";
+import { cache } from "react";
 import { getDb } from "@/db";
 import { userSettings } from "@/db/schema";
 import { defaultSettings, type SettingsInput } from "./schema";
 
-export async function getSettings(ownerId: string): Promise<SettingsInput> {
+/** Cached per request: the layout and the page both need it. */
+export const getSettings = cache(async function getSettings(
+  ownerId: string,
+): Promise<SettingsInput> {
   const rows = await getDb()
     .select()
     .from(userSettings)
@@ -19,7 +23,7 @@ export async function getSettings(ownerId: string): Promise<SettingsInput> {
     readingFocus: row.readingFocus,
     dailyStudyMinutes: row.dailyStudyMinutes,
   };
-}
+});
 
 export async function saveSettings(
   ownerId: string,

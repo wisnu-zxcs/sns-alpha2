@@ -11,8 +11,30 @@ The format follows the principles of [Keep a Changelog](https://keepachangelog.c
 
 ### Planned
 
-- Phase 1: curriculum hierarchy, competency graph, content status and provenance model, and a small reviewed beginner learning path.
 - Phase 2: Learning Studio, exercises and answer evaluation, saved progress, evidence, and completion separated from mastery.
+
+## [App 0.2.0] - 2026-12-19
+
+Phase 1: curriculum foundation and a small beginner path. Learning is read-only: there are no exercises and no saved progress yet.
+
+### Added
+
+- Curriculum hierarchy (stage, module, unit, lesson, learning item) with stable content IDs, defined as typed, validated files in `src/content/curriculum`.
+- Competency model with prerequisites, a cycle check, and a prerequisites-first ordering.
+- Lesson availability that suggests earlier lessons with a plain-language reason and never locks a lesson.
+- Content governance: every item carries a status (Verified, Reviewed practice, Provisional, Experimental), version, author, reviewer and references. A validator rejects "Verified" content without a reviewer and a reference.
+- Beginner path of four lessons: hiragana vowels, hiragana K-row, first words, and one SSW hygiene phrase. All of it is provisional (AI draft, not yet reviewed by a person) and no references are recorded.
+- Learn pages: `/learn`, `/learn/[lessonId]`, `/learn/competencies` and `/references`, honoring the furigana and romaji settings.
+- Migration `0001_curriculum_foundation` and a generated, idempotent seed (`npm run content:seed`) that mirrors content into Postgres, with a test that fails if the seed file is out of date.
+- Tests for graph logic, availability, romaji cross-checking, catalog validation and seed freshness.
+- Architecture decision record 0002 (content in code, mirrored to the database).
+
+### Changed
+
+- Learn is now an available navigation area; a Content & references item was added.
+- Home links to the first lesson and still states that no progress tracking exists.
+- Settings copy: furigana and romaji now apply in lessons; reading focus still waits for exercises.
+- Settings are cached per request.
 
 ## [App 0.1.0] - 2026-12-18
 

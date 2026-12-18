@@ -8,6 +8,13 @@
       "when": 1797565768162,
       "tag": "0000_phase0_owner_and_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797609744835,
+      "tag": "0001_curriculum_foundation",
+      "breakpoints": true
     }
   ]
 }

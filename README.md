@@ -76,7 +76,7 @@ Why these choices, and where they differ from the specification, is recorded in 
 Roadmap boxes are ticked only when a capability is genuinely implemented and tested.
 
 - [x] **Foundation**: private app shell, design system, initial data model, owner-only access, version control
-- [ ] **Curriculum**: competency map, content structure, and beginner learning path
+- [x] **Curriculum**: competency map, content structure, and beginner learning path
 - [ ] **Core learning loop**: lessons, exercises, saved progress, and evidence
 - [ ] **Review & intelligence**: spaced repetition, weakness detection, explainable recommendations
 - [ ] **Games & simulations**: optional Game Zone and deterministic scenario engine
@@ -87,9 +87,9 @@ Roadmap boxes are ticked only when a capability is genuinely implemented and tes
 
 ## Project status
 
-<sub>App 0.1.0 · Phase 0 foundation · Specification 2.0.0 · 18 December 2026</sub>
+<sub>App 0.2.0 · Phase 1 curriculum · Specification 2.0.0 · 19 December 2026</sub>
 
-The application shell, owner-only sign-in, settings, and database foundation work. **There is no learning content yet**; lessons begin in Phase 1–2. The roadmap describes intended work, not features that already exist.
+The application shell, owner-only sign-in, settings, database foundation, and a small read-only beginner path work. **All content is an AI draft that a person has not reviewed (Provisional)**, and there are no exercises or saved progress yet. The roadmap describes intended work, not features that already exist.
 
 ## Getting started
 
@@ -101,9 +101,15 @@ cp .env.example .env.local   # then fill in the values
 npm run dev
 ```
 
-Useful commands: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run db:generate`. Environment variables, migrations, and backup are covered in [`docs/operations.md`](./docs/operations.md).
+Useful commands: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run db:generate`, `npm run content:seed`. Environment variables, migrations, and backup are covered in [`docs/operations.md`](./docs/operations.md).
 
 ## Latest Updates
+
+### App 0.2.0 — 2026-12-19
+
+- Curriculum hierarchy, competency map with prerequisites, and a four-lesson beginner path (read-only).
+- Content status labels (Verified, Reviewed practice, Provisional, Experimental); current content is all Provisional.
+- Migration `0001_curriculum_foundation` with an idempotent content seed.
 
 ### App 0.1.0 — 2026-12-18
 

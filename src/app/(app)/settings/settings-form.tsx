@@ -52,7 +52,7 @@ export function SettingsForm({ values }: { values: SettingsInput }) {
         </p>
         <p className="text-sm text-ink-muted">
           The sample above follows your text size. Furigana and romaji
-          preferences take effect once lessons exist (Phase 2).
+          preferences apply in Learn lessons now.
         </p>
       </fieldset>
 
@@ -75,7 +75,7 @@ export function SettingsForm({ values }: { values: SettingsInput }) {
             defaultChecked={values.readingFocus}
             className="size-5 accent-[var(--primary)]"
           />
-          <span>Reading focus mode (applies in lessons, Phase 2)</span>
+          <span>Reading focus mode (saved now; takes effect with exercises in Phase 2)</span>
         </label>
       </fieldset>
 

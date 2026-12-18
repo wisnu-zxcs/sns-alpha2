@@ -17,13 +17,24 @@ The specification (section 9.1) lists about 35 conceptual entities. SNS builds t
 | Phase | Migration (planned name) | Tables |
 | --- | --- | --- |
 | 0 ✅ | `0000_phase0_owner_and_settings` | `owner_profile`, `user_settings` |
-| 1 | `0001_curriculum_foundation` | `learning_stage`, `module`, `unit`, `lesson`, `learning_item`, `competency`, `competency_prerequisite`, `content_competency`, `content_reference`, `content_release` |
+| 1 ✅ | `0001_curriculum_foundation` | `learning_stage`, `curriculum_module`, `unit`, `lesson`, `learning_item`, `competency`, `competency_prerequisite`, `content_competency`, `content_reference`, `content_release` |
 | 2 | `0002_learning_loop` | `question`, `question_option`, `answer_key`, `lesson_progress`, `exercise_attempt`, `question_response`, `competency_evidence`, `activity_event` |
 | 3 | `0003_review_and_intelligence` | `review_item`, `review_event`, `mastery_snapshot`, `recommendation_event`, `study_plan`, `study_session` |
 | 4 | `0004_games_and_simulations` | `game_definition`, `game_attempt`, `simulation_scenario`, `simulation_node`, `simulation_attempt` |
 | 5 | `0005_exams` | `exam_blueprint`, `exam_attempt`, `exam_response` |
 
 Curriculum content (lessons, questions, scenarios) is developer-managed and loaded by repeatable, non-destructive seed scripts. Seeding never touches learning history.
+
+## Implemented in Phase 1
+
+Content is the source of truth in `src/content/curriculum` (see ADR 0002). These tables mirror it so later learner evidence can use real foreign keys. IDs are stable text IDs (`lesson.hira-vowels`).
+
+- `content_release`, `content_reference`: release notes and sources (no references recorded yet).
+- `competency`, `competency_prerequisite`: skills and their prerequisite edges (a competency cannot require itself).
+- `learning_stage` → `curriculum_module` → `unit` → `lesson` → `learning_item`, each ordered by `position`.
+- `content_competency`: which competencies a lesson or item develops.
+- Every governed table has status, version, reference IDs, author, reviewer and dates. A CHECK constraint makes `verified` impossible without a reviewer and at least one reference.
+- Enums: `content_status`, `competency_group`, `ssw_level`, `learning_item_kind`, `assessment_method`, `content_type`.
 
 ## Implemented in Phase 0
 

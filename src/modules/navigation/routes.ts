@@ -33,8 +33,8 @@ export const primaryNav: readonly NavItem[] = [
     label: "Learn",
     labelJa: "学習",
     description: "Structured curriculum and lessons",
-    status: "planned",
-    plannedPhase: "Phase 1–2",
+    status: "available",
+    href: "/learn",
   },
   {
     id: "practice",
@@ -94,6 +94,14 @@ export const secondaryNav: readonly NavItem[] = [
     description: "Display and study preferences",
     status: "available",
     href: "/settings",
+  },
+  {
+    id: "references",
+    label: "Content & references",
+    labelJa: "資料",
+    description: "Content status, release, and sources",
+    status: "available",
+    href: "/references",
   },
   {
     id: "about",
