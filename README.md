@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Specified Nihon-go Skills (SNS)
 
-## Getting Started
+> **Learn Seriously. Play Freely. Progress Intelligently.**
 
-First, run the development server:
+SNS is a personal Japanese-learning studio designed to take a learner from the very foundations of Japanese toward practical communication, then gradually connect that language ability with the **Specified Skilled Worker (SSW) — Food Manufacturing** field.
+
+It brings structured lessons, deliberate practice, spaced review, contextual simulations, optional learning games, and evidence-based progress into one connected journey.
+
+<sub>Personal learning project · Private by design · No runtime generative-AI dependency</sub>
+
+---
+
+## What is SNS?
+
+Learning Japanese is more than memorizing vocabulary or finishing grammar chapters. It means building skills that remain usable: understanding what you hear, reading with context, forming accurate sentences, and responding appropriately in real situations.
+
+The journey begins with foundational Japanese, even if the learner is starting from zero. As ability grows, practical Food Manufacturing vocabulary, workplace expressions, hygiene, safety, production, and quality contexts are introduced progressively.
+
+Japanese remains the foundation throughout. SSW is integrated as a meaningful application and specialization, not bolted on as a disconnected course at the end.
+
+## The learning experience
+
+### Learn Seriously
+
+A structured Learning Studio built around a progressive curriculum and competency development.
+
+- Start from absolute beginner foundations.
+- Build kana, vocabulary, kanji, grammar, listening, reading, and communication.
+- Distinguish lesson completion from demonstrated mastery.
+- Revisit knowledge through scheduled review.
+
+### Play Freely
+
+A dedicated Game Zone makes practice more playful: **Kotoba Quest**, **Sentence Atelier**, **Listening Café**, **Nihongo Detective**, **Shokuhin Factory**, and **Nihongo Adventure**.
+
+Games are optional. They can reinforce learning and contribute limited supporting evidence, but they never gate essential curriculum progress or replace formal assessment.
+
+### Progress Intelligently
+
+SNS uses transparent, rule-based adaptive learning, not a paid AI chatbot. It uses your learning history to find competencies that need attention, schedule reviews, adjust difficulty, and suggest a practical next step. Recommendations explain why they appear. A game streak or a completed lesson is never treated as proof of mastery.
+
+---
+
+## One connected learning journey
+
+1. **Japanese Foundations**: absolute beginner foundations and pre-N5 skills.
+2. **Elementary Japanese**: core elementary language development.
+3. **Practical Japanese Expansion**: stronger everyday Japanese and early workplace familiarity.
+4. **Integrated Japanese & SSW Development**: practical communication and progressively deeper Food Manufacturing contexts.
+5. **Professional & Examination Preparation**: consolidation, specialization, and structured exam practice.
+
+These are internal learning stages, not official JLPT/JFT certifications.
+
+## What makes SNS different?
+
+- **A gradual bridge to practical use:** SSW Food Manufacturing is introduced in step with Japanese ability.
+- **Mastery over checkmarks:** exposure, practice, proficiency, mastery, and retention are different things.
+- **Games without pressure:** playful practice is available when wanted, never mandatory.
+- **No paid AI at runtime:** adaptation uses deterministic rules, scheduling, and performance statistics.
+- **Private by default:** one learner, no public profiles, social feeds, or leaderboards.
+- **Content with provenance:** learning material carries a clear review status.
+- **Comfortable by design:** a warm Japanese-inspired identity for focused, long-term use.
+
+## Technology
+
+- **Next.js 16 (App Router) + TypeScript** (strict)
+- **Neon Postgres** with **Drizzle ORM**
+- **Neon Auth** (Managed Better Auth) for owner-only sign-in
+- **Tailwind CSS v4** with SNS design tokens
+- **Vitest** for tests, **GitHub Actions** for CI, **Vercel** for deployment
+
+Why these choices, and where they differ from the specification, is recorded in [`docs/decisions/0001-stack-and-foundation.md`](./docs/decisions/0001-stack-and-foundation.md).
+
+## Roadmap
+
+Roadmap boxes are ticked only when a capability is genuinely implemented and tested.
+
+- [x] **Foundation**: private app shell, design system, initial data model, owner-only access, version control
+- [ ] **Curriculum**: competency map, content structure, and beginner learning path
+- [ ] **Core learning loop**: lessons, exercises, saved progress, and evidence
+- [ ] **Review & intelligence**: spaced repetition, weakness detection, explainable recommendations
+- [ ] **Games & simulations**: optional Game Zone and deterministic scenario engine
+- [ ] **Exam Center**: structured practice exams and readiness insights
+- [ ] **SSW integration**: progressive Food Manufacturing language and domain learning
+- [ ] **Daily experience**: study planner, accessibility, responsive polish, and data backup
+- [ ] **PWA & offline**: installability and carefully scoped offline learning
+
+## Project status
+
+<sub>App 0.1.0 · Phase 0 foundation · Specification 2.0.0 · 18 December 2026</sub>
+
+The application shell, owner-only sign-in, settings, and database foundation work. **There is no learning content yet**; lessons begin in Phase 1–2. The roadmap describes intended work, not features that already exist.
+
+## Getting started
+
+Requires Node.js 22 or newer.
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in the values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Useful commands: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run db:generate`. Environment variables, migrations, and backup are covered in [`docs/operations.md`](./docs/operations.md).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Latest Updates
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### App 0.1.0 — 2026-12-18
 
-## Learn More
+- Private application shell with the SNS design system (light, dark, and follow-device themes).
+- Owner-only sign-in with Neon Auth; public sign-up closed.
+- Settings for Japanese display, comfort, and study pacing, saved to Postgres.
+- Honest "Planned" navigation: unbuilt areas are never dead links.
+- First database migration, tests, CI, and architecture documentation.
 
-To learn more about Next.js, take a look at the following resources:
+See **[CHANGELOG.md](./CHANGELOG.md)** for the complete release history.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **[SNS Master AI Generation Specification v2.0](./SNS%20Master%20AI%20Generation%20Specification%20v2.0.md)**: the complete product, UX, architecture, and AI-builder implementation brief.
+- **[CHANGELOG.md](./CHANGELOG.md)**: chronological project changes and release notes.
+- **[CONTRIBUTING.md](./CONTRIBUTING.md)**: branches, commits, versioning, and pull request rules.
+- **[docs/](./docs)**: architecture decisions, route map, data model, and operations.
 
-## Deploy on Vercel
+## Guiding principle
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+SNS should be rigorous about learning without making learning feel punishing. It should be playful without confusing entertainment with mastery, adaptive without pretending to be AI, and ambitious without losing sight of the learner's everyday experience.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Learn Seriously. Play Freely. Progress Intelligently.**
