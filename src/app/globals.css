@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/*
+ * SNS design tokens: "Soft Japanese Learning Studio" (Wa-Modern).
+ * Palette from specification section 7.2, adjusted where text contrast
+ * needed it. State is never conveyed by color alone (always icon or text).
+ */
+
+:root {
+  color-scheme: light;
+  --bg: #f7f3ea; /* Washi */
+  --surface: #fcfaf5;
+  --surface-2: #e8dfce; /* Sand */
+  --ink: #333d42; /* Sumi */
+  --ink-muted: #5b666c;
+  --line: #d9cfba;
+  --primary: #526b83; /* Aizome */
+  --primary-hover: #435a70;
+  --on-primary: #ffffff;
+  --accent: #c96f59; /* Beni (decorative) */
+  --accent-ink: #a4513d; /* Beni for text */
+  --success-ink: #3f5a36; /* Matcha, text */
+  --success-bg: #e3eadc;
+  --warning-ink: #6f5110; /* Kinako, text */
+  --warning-bg: #f6e7c2;
+  --danger-ink: #a23a29;
+  --danger-bg: #f7dcd5;
+  --info-ink: #3f566b;
+  --info-bg: #dde6ee;
+  --scale: 1;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1f2528;
+  --surface: #283034;
+  --surface-2: #323c41;
+  --ink: #ede7da;
+  --ink-muted: #b4b0a4;
+  --line: #3d484d;
+  --primary: #8fb0cb;
+  --primary-hover: #a6c1d8;
+  --on-primary: #1b2124;
+  --accent: #d98a76;
+  --accent-ink: #e8a592;
+  --success-ink: #b5cfa8;
+  --success-bg: #2b3a28;
+  --warning-ink: #ecd08a;
+  --warning-bg: #3d3318;
+  --danger-ink: #f1a595;
+  --danger-bg: #442620;
+  --info-ink: #a9c4dc;
+  --info-bg: #28384a;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    color-scheme: dark;
+    --bg: #1f2528;
+    --surface: #283034;
+    --surface-2: #323c41;
+    --ink: #ede7da;
+    --ink-muted: #b4b0a4;
+    --line: #3d484d;
+    --primary: #8fb0cb;
+    --primary-hover: #a6c1d8;
+    --on-primary: #1b2124;
+    --accent: #d98a76;
+    --accent-ink: #e8a592;
+    --success-ink: #b5cfa8;
+    --success-bg: #2b3a28;
+    --warning-ink: #ecd08a;
+    --warning-bg: #3d3318;
+    --danger-ink: #f1a595;
+    --danger-bg: #442620;
+    --info-ink: #a9c4dc;
+    --info-bg: #28384a;
+  }
+}
+
+/* Japanese text size preference (applies to .jp content) */
+[data-text-size="small"] {
+  --scale: 0.94;
+}
+[data-text-size="large"] {
+  --scale: 1.18;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-success-ink: var(--success-ink);
+  --color-success-bg: var(--success-bg);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-bg: var(--danger-bg);
+  --color-info-ink: var(--info-ink);
+  --color-info-bg: var(--info-bg);
+
+  /* System font stacks: no third-party font requests (privacy by default). */
+  --font-sans:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic",
+    "Noto Sans JP", "Noto Sans CJK JP", "Segoe UI", system-ui, -apple-system,
+    sans-serif;
+  --font-serif:
+    "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP",
+    "Iowan Old Style", Georgia, serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+
+.jp {
+  font-size: calc(1em * var(--scale));
+  line-height: 1.9;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
