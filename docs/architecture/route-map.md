@@ -2,7 +2,7 @@
 
 Source of truth in code: `src/modules/navigation/routes.ts`. A test fails if an `available` item has no real page or a `planned` item has a link.
 
-## Implemented (App 0.1.0)
+## Implemented (App 0.2.0)
 
 | Route | Access | Purpose |
 | --- | --- | --- |
@@ -11,19 +11,22 @@ Source of truth in code: `src/modules/navigation/routes.ts`. A test fails if an 
 | `/` | Owner | Home / dashboard foundation |
 | `/settings` | Owner | Display, comfort, pacing, change password |
 | `/about` | Owner | Version, data and privacy, changelog |
+| `/learn` | Owner | Curriculum tree with status and availability |
+| `/learn/[lessonId]` | Owner | One lesson (slug maps to `lesson.<slug>`) |
+| `/learn/competencies` | Owner | Competency map with prerequisites |
+| `/references` | Owner | Content release, status meanings, references |
 
 ## Planned
 
 | Area | Label | Phase | Notes |
 | --- | --- | --- | --- |
-| Learn | 学習 | 1–2 | Stage → module → unit → lesson navigation, then the Learning Studio |
+| Learn (exercises) | 学習 | 2 | Learning Studio, exercises, saved progress |
 | Practice | 練習 | 3 | Balanced, weakness-aware deliberate practice |
 | Review | 復習 | 3 | SM-2-inspired scheduler, due queue |
 | Simulate | シミュレーション | 4 | Deterministic branching scenarios |
 | Game Zone | ゲーム | 4 | Optional; never gates progress |
 | Exams | 試験 | 5 | Blueprints, timed attempts, readiness with coverage |
 | Progress | 進捗 | 3 | Explainable strengths, weaknesses, recommendations |
-| References | | 1 | Source attribution and content status |
 
 Japanese labels are interface text, not verified curriculum content.
 
