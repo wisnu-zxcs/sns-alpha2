@@ -1,0 +1,72 @@
+# Changelog
+
+All notable changes to Specified Nihon-go Skills (SNS) are documented here.
+
+The format follows the principles of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). SNS keeps two version tracks, and every release heading says which one it belongs to:
+
+- **App** releases are the running application. They use [Semantic Versioning](https://semver.org/) and stay in `0.x` (pre-1.0, may change) until the first complete learning release.
+- **Spec** releases are the product specification (`SNS Master AI Generation Specification`). The spec baseline is v2.0.0.
+
+## [Unreleased]
+
+### Planned
+
+- Phase 1: curriculum hierarchy, competency graph, content status and provenance model, and a small reviewed beginner learning path.
+- Phase 2: Learning Studio, exercises and answer evaluation, saved progress, evidence, and completion separated from mastery.
+
+## [App 0.1.0] - 2026-12-18
+
+Phase 0: product and technical foundation. This release contains no learning content yet.
+
+### Added
+
+- Private Next.js 16 application shell (App Router, TypeScript strict mode, Tailwind CSS v4) with a `src/` layout and a modular-monolith structure.
+- "Soft Japanese Learning Studio" design tokens: warm light theme, warm dark theme, and a follow-my-device theme, with Japanese-ready system font stacks and no third-party font requests.
+- Owner-only access using Neon Auth (Managed Better Auth): sign-in, sign-out, and change password. Public sign-up is closed.
+- Single-owner enforcement in three layers: the sign-in email must match `OWNER_EMAIL`, access binds to one `owner_profile` row, and the database refuses a second owner row.
+- Auth route guard that refuses registration, social, magic-link, OTP, phone, organization, and admin routes at the application boundary.
+- Settings page with Japanese display preferences (furigana, romaji, text size), theme, reading focus, and a configurable daily study target, all saved to Postgres.
+- Route map with eight primary areas. Areas that are not built yet appear as disabled "Planned" items with their phase, never as dead links.
+- Home foundation view that states plainly that no learning data exists yet.
+- About & Changelog page showing versions, a data and privacy summary, and this release history.
+- Drizzle ORM schema and the first migration `0000_phase0_owner_and_settings` (tables `owner_profile` and `user_settings`).
+- Unit tests for the owner rule, auth route guard, settings validation, route map integrity, and changelog and version discipline.
+- GitHub Actions CI running lint, type check, tests, and a production build.
+- Documentation: architecture decision record, route map, data model and migration plan, operations guide, contribution and versioning policy, and pull request and issue templates.
+
+### Changed
+
+- Replaced the create-next-app template with the SNS application.
+- Renamed the package to `sns` and raised `@types/node` to 22 to match the Node 22 toolchain.
+
+### Security
+
+- Security headers on every response and `noindex` metadata, because this is a private application.
+- Registration disabled in Neon Auth and refused again by the application.
+- Known limitation: sign-in rate limiting relies on the Neon Auth service. SNS adds no limiter of its own yet, and this has not been independently verified.
+- Known limitation: there is no forgot-password page yet. Password recovery currently needs the Neon Console.
+- Known limitation: the shared Google sign-in provider is still configured in Neon Auth. It is blocked by the application and cannot reach private data because access requires the owner email.
+
+## [Spec 2.0.0] - 2026-12-18
+
+Specification baseline. This does not imply that every planned application feature has been implemented.
+
+### Added
+
+- SNS Master AI Generation Specification v2.0.
+- Product-facing GitHub-style README.
+- Mandatory changelog, Conventional Commits, versioning, and PR and branch discipline.
+- Progressive Japanese learning journey with integrated SSW Food Manufacturing exposure.
+- Game Zone philosophy, game families, and capped practice-evidence policy.
+- Deterministic Adaptive Intelligence requirements without runtime generative AI or ML dependencies.
+- Learning Studio, Practice Center, Review Center, Simulation Lab, Exam Center, and Learning Intelligence Center definitions.
+- Content provenance and status model: Verified, Reviewed Practice, Provisional, and Experimental.
+- Soft Japanese Learning Studio visual direction.
+- Initial technical stack evaluation and alternative local-first direction.
+- Privacy, quality assurance, acceptance criteria, and phased implementation roadmap.
+
+### Changed
+
+- Clarified SNS as a private, single-owner personal learning application rather than a public SaaS product.
+- Reframed SSW as a gradual practical application and specialization within one connected Japanese-learning journey.
+- Separated lesson completion, practice evidence, game evidence, mastery, retention, and exam readiness.

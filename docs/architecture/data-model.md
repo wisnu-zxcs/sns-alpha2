@@ -1,0 +1,68 @@
+# Data model and migration plan
+
+The specification (section 9.1) lists about 35 conceptual entities. SNS builds them **incrementally**, each in the phase that first needs it, so there are no speculative tables. Every schema change is a committed Drizzle migration.
+
+## Conventions
+
+- Primary keys are UUIDs (`gen_random_uuid()`). Content that must be referenced stably (competencies, lessons, questions) also carries a stable text ID such as `comp.kana.hiragana-a-row`.
+- Timestamps are `timestamptz`, stored in UTC.
+- Foreign keys everywhere. Indexes for due reviews, competency history, and recent attempts when those tables arrive.
+- Attempt tables store a snapshot of the content version they were answered against. Questions are never edited destructively once attempted; they are versioned.
+- Progress is recalculable from evidence events where practical.
+- JSON only for genuinely variable payloads (branching scenario definitions, versioned question configuration).
+- Schema in `src/db/schema/`, migrations in `src/db/migrations/`.
+
+## Phase plan
+
+| Phase | Migration (planned name) | Tables |
+| --- | --- | --- |
+| 0 ✅ | `0000_phase0_owner_and_settings` | `owner_profile`, `user_settings` |
+| 1 | `0001_curriculum_foundation` | `learning_stage`, `module`, `unit`, `lesson`, `learning_item`, `competency`, `competency_prerequisite`, `content_competency`, `content_reference`, `content_release` |
+| 2 | `0002_learning_loop` | `question`, `question_option`, `answer_key`, `lesson_progress`, `exercise_attempt`, `question_response`, `competency_evidence`, `activity_event` |
+| 3 | `0003_review_and_intelligence` | `review_item`, `review_event`, `mastery_snapshot`, `recommendation_event`, `study_plan`, `study_session` |
+| 4 | `0004_games_and_simulations` | `game_definition`, `game_attempt`, `simulation_scenario`, `simulation_node`, `simulation_attempt` |
+| 5 | `0005_exams` | `exam_blueprint`, `exam_attempt`, `exam_response` |
+
+Curriculum content (lessons, questions, scenarios) is developer-managed and loaded by repeatable, non-destructive seed scripts. Seeding never touches learning history.
+
+## Implemented in Phase 0
+
+### `owner_profile`
+
+One row for the one owner.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | uuid PK | |
+| `auth_user_id` | text, unique | Neon Auth user id |
+| `email` | text | |
+| `display_name` | text null | |
+| `is_singleton` | boolean, unique, default true | With the check below, makes a second owner row impossible |
+| `created_at`, `updated_at` | timestamptz | |
+
+Constraint `owner_profile_singleton_chk`: `is_singleton = true`.
+
+### `user_settings`
+
+| Column | Type | Default |
+| --- | --- | --- |
+| `id` | uuid PK | |
+| `owner_id` | uuid, unique, FK → `owner_profile` (cascade) | |
+| `show_furigana` | boolean | true |
+| `show_romaji` | boolean | true |
+| `jp_text_size` | enum `small, medium, large` | medium |
+| `theme` | enum `system, light, dark` | system |
+| `reading_focus` | boolean | false |
+| `daily_study_minutes` | integer, check 5–480 | 30 |
+| `created_at`, `updated_at` | timestamptz | |
+
+### Neon Auth schema
+
+Users and sessions live in the `neon_auth` schema, managed by Neon. SNS does not migrate or write to it. The only link is `owner_profile.auth_user_id`.
+
+## Migration safety
+
+1. Generate with `npm run db:generate`, then read the SQL.
+2. Apply to the development branch first, verify, then production.
+3. Take a snapshot or confirm point-in-time restore coverage before any destructive change.
+4. Never edit an applied migration.
