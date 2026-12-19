@@ -78,7 +78,7 @@ Roadmap boxes are ticked only when a capability is genuinely implemented and tes
 - [x] **Foundation**: private app shell, design system, initial data model, owner-only access, version control
 - [x] **Curriculum**: competency map, content structure, and beginner learning path
 - [x] **Core learning loop**: lessons, exercises, saved progress, and evidence
-- [ ] **Review & intelligence**: spaced repetition, weakness detection, explainable recommendations
+- [ ] **Review & intelligence**: spaced repetition and mastery (done in 0.4.0); weakness detection, explainable recommendations and the Learning Intelligence Center (next)
 - [ ] **Games & simulations**: optional Game Zone and deterministic scenario engine
 - [ ] **Exam Center**: structured practice exams and readiness insights
 - [ ] **SSW integration**: progressive Food Manufacturing language and domain learning
@@ -87,7 +87,7 @@ Roadmap boxes are ticked only when a capability is genuinely implemented and tes
 
 ## Project status
 
-<sub>App 0.3.0 · Phase 2 learning loop · Specification 2.0.0 · 19 December 2026</sub>
+<sub>App 0.4.0 · Phase 3 review and mastery · Specification 2.0.0 · 19 December 2026</sub>
 
 The application shell, owner-only sign-in, settings, database foundation, a small beginner path, multiple-choice practice, and saved progress and evidence work. **All content is an AI draft that a person has not reviewed (Provisional)**, and there is no mastery model, review scheduling or recommendations yet. The roadmap describes intended work, not features that already exist.
 
@@ -104,6 +104,12 @@ npm run dev
 Useful commands: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run db:generate`, `npm run content:seed`. Environment variables, migrations, and backup are covered in [`docs/operations.md`](./docs/operations.md).
 
 ## Latest Updates
+
+### App 0.4.0 — 2026-12-19
+
+- Spaced review queue with an SM-2-inspired scheduler and optional Hard/Good/Easy rating.
+- Conservative mastery model: statuses, confidence, and a retention estimate, each with a stated reason.
+- Migration `0003_review_and_mastery`.
 
 ### App 0.3.0 — 2026-12-19
 

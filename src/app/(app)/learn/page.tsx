@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProgressBadge, StatusBadge, Tag } from "@/components/learning/status-badge";
 import { requireOwner } from "@/lib/auth/owner";
+import { isMet } from "@/modules/intelligence/mastery";
+import { getCompetencyStates } from "@/modules/intelligence/service";
 import { getLessonStatuses } from "@/modules/learning/service";
 import { Jp } from "@/components/learning/jp-text";
 import { catalog } from "@/content/curriculum";
@@ -13,7 +15,13 @@ export const metadata: Metadata = { title: "Learn" };
 
 export default async function LearnPage() {
   const owner = await requireOwner();
-  const statuses = await getLessonStatuses(owner.id);
+  const [statuses, states] = await Promise.all([
+    getLessonStatuses(owner.id),
+    getCompetencyStates(owner.id),
+  ]);
+  const met = new Set(
+    [...states].filter(([, st]) => isMet(st.status)).map(([id]) => id),
+  );
   const tree = curriculumTree(catalog);
 
   return (
@@ -72,7 +80,7 @@ export default async function LearnPage() {
                   </h4>
                   <ul className="mt-2 space-y-3">
                     {lessons.map((lesson) => {
-                      const availability = availabilityFor(catalog, lesson);
+                      const availability = availabilityFor(catalog, lesson, met);
                       const ssw = catalog.competencies
                         .filter(
                           (c) =>

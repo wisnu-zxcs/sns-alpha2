@@ -3,6 +3,8 @@ import { catalog } from "@/content/curriculum";
 import { requireOwner } from "@/lib/auth/owner";
 import { appVersion, currentPhase } from "@/lib/version";
 import { getLessonStatuses } from "@/modules/learning/service";
+import { describeInterval } from "@/modules/review/scheduler";
+import { getReviewSummary } from "@/modules/review/service";
 import { curriculumTree } from "@/modules/curriculum/queries";
 import { lessonSlug } from "@/modules/curriculum/slug";
 
@@ -27,7 +29,10 @@ function Card({
 
 export default async function HomePage() {
   const owner = await requireOwner();
-  const statuses = await getLessonStatuses(owner.id);
+  const [statuses, review] = await Promise.all([
+    getLessonStatuses(owner.id),
+    getReviewSummary(owner.id),
+  ]);
   const next = orderedLessons.find((l) => statuses.get(l.id) !== "completed");
   const started = statuses.size > 0;
   return (
@@ -46,9 +51,10 @@ export default async function HomePage() {
         <p className="font-semibold">ℹ Early build · v{appVersion}</p>
         <p>
           SNS is being built in tested stages. You are on {currentPhase}. You
-          can study the beginner path and practise with saved answers.
-          Mastery, review scheduling and recommendations do not exist yet, so
-          nothing here claims more than your saved activity shows.
+          can study the beginner path, practise, and review on a schedule.
+          Mastery status comes only from your answers. Recommendations and the
+          Learning Intelligence Center are not built yet, so nothing here
+          claims more than your saved activity shows.
         </p>
       </div>
 
@@ -83,7 +89,29 @@ export default async function HomePage() {
           </p>
         </Card>
         <Card title="Due reviews">
-          <p>Spaced review is planned for Phase 3. Nothing is scheduled.</p>
+          {review.total === 0 ? (
+            <p>
+              Nothing in your review queue yet. Questions join it when you
+              answer them in a lesson.
+            </p>
+          ) : review.dueNow > 0 ? (
+            <>
+              <p>{review.dueNow} due now.</p>
+              <Link
+                href="/review?mode=due"
+                className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-hover"
+              >
+                Start review
+              </Link>
+            </>
+          ) : (
+            <p>
+              None due now.
+              {review.nextDueAt
+                ? ` Next due ${describeInterval(review.nextDueAt, new Date())}.`
+                : ""}
+            </p>
+          )}
         </Card>
         <Card title="Needs attention">
           <p>
@@ -100,6 +128,7 @@ export default async function HomePage() {
           <li>A small beginner path with prerequisite-aware lessons</li>
           <li>Practice questions with explained answers, saved as evidence</li>
           <li>Lesson completion, kept separate from mastery</li>
+          <li>Spaced review and an evidence-based mastery status</li>
           <li>Honest content status labels and a competency map</li>
           <li>Version history under About &amp; Changelog</li>
         </ul>

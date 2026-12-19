@@ -11,7 +11,28 @@ The format follows the principles of [Keep a Changelog](https://keepachangelog.c
 
 ### Planned
 
-- Phase 3: spaced review, a mastery model that reads the evidence, weakness detection, and explainable recommendations.
+- Phase 3, part 2 (App 0.5.0): weakness signals, difficulty rules, explainable recommendations, and the Learning Intelligence Center.
+
+## [App 0.4.0] - 2026-12-19
+
+Phase 3, part 1: spaced review and the first mastery model. Recommendations and the Learning Intelligence Center follow in 0.5.0.
+
+### Added
+
+- Spaced review: an SM-2-inspired scheduler (pure code, all numbers in one config) with a due queue, forgotten-item handling (relearn in 10 minutes, lapse count, "often forgotten" flag), and a "Review anyway" mode.
+- Review page with queue counts, next due time, reviews in the last 24 hours, and a per-skill summary.
+- Optional Hard / Good / Easy rating after a correct review answer, which tunes the next gap. The schedule is recomputed from the state before the answer, so rating twice cannot compound.
+- Questions join the review queue when first answered in a lesson. Practice only introduces a question or graduates it from its first step; after that only review moves the interval, so cramming cannot inflate it.
+- Evidence aggregation and a conservative mastery model with separate statuses (No evidence, Practising, Proficient, Mastered), a confidence level, and a retention estimate. Mastered needs enough answers, high recent accuracy, and a correct review at least 20 hours after the first correct answer. Experimental content cannot confer mastery.
+- The competency map shows each status with a plain-language reason and what is still missing.
+- "Suggested after" lesson guidance now treats Proficient or Mastered skills as met (still never a lock).
+- Home shows how many reviews are due and the next due time.
+- Migration `0003_review_and_mastery`: `review_item`, `review_log` (item-level history for tuning), and a `source` column on `question_response`.
+- Tests for the scheduler and mastery model (19) and an architecture decision record, 0004.
+
+### Changed
+
+- Review is now an available navigation area.
 
 ## [App 0.3.0] - 2026-12-19
 

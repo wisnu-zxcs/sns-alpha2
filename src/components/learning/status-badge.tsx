@@ -1,4 +1,8 @@
 import {
+  masteryStatusInfo,
+  type MasteryStatus,
+} from "@/modules/intelligence/mastery";
+import {
   contentStatusInfo,
   type ContentStatus,
 } from "@/modules/curriculum/schema";
@@ -48,6 +52,26 @@ export function ProgressBadge({
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${info.tone}`}
+    >
+      <span aria-hidden="true">{info.icon}</span>
+      {info.label}
+    </span>
+  );
+}
+
+/** Mastery status: icon + text, defined on hover; never color alone. */
+export function MasteryBadge({ status }: { status: MasteryStatus }) {
+  const info = masteryStatusInfo[status];
+  const tone: Record<MasteryStatus, string> = {
+    no_evidence: "bg-surface-2 text-ink-muted",
+    practising: "bg-warning-bg text-warning-ink",
+    proficient: "bg-info-bg text-info-ink",
+    mastered: "bg-success-bg text-success-ink",
+  };
+  return (
+    <span
+      title={info.description}
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone[status]}`}
     >
       <span aria-hidden="true">{info.icon}</span>
       {info.label}

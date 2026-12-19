@@ -34,6 +34,11 @@ export const questionKindEnum = pgEnum("question_kind", [
   "meaning",
 ]);
 
+export const responseSourceEnum = pgEnum("response_source", [
+  "practice",
+  "review",
+]);
+
 export const lessonProgress = pgTable(
   "lesson_progress",
   {
@@ -81,6 +86,8 @@ export const questionResponse = pgTable(
     selectedItemId: text("selected_item_id")
       .notNull()
       .references(() => learningItem.id, { onDelete: "restrict" }),
+    /** Where the answer came from; the mastery model weighs review separately. */
+    source: responseSourceEnum("source").notNull().default("practice"),
     isCorrect: boolean("is_correct").notNull(),
     attemptNumber: integer("attempt_number").notNull(),
     respondedAt: timestamp("responded_at", { withTimezone: true })

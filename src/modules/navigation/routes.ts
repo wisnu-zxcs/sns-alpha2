@@ -49,8 +49,8 @@ export const primaryNav: readonly NavItem[] = [
     label: "Review",
     labelJa: "復習",
     description: "Spaced repetition",
-    status: "planned",
-    plannedPhase: "Phase 3",
+    status: "available",
+    href: "/review",
   },
   {
     id: "simulate",
