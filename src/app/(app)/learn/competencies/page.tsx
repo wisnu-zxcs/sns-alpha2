@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { StatusBadge, Tag } from "@/components/learning/status-badge";
+import { MasteryBadge, StatusBadge, Tag } from "@/components/learning/status-badge";
 import { requireOwner } from "@/lib/auth/owner";
-import { getEvidenceByCompetency } from "@/modules/learning/service";
+import { getCompetencyStates } from "@/modules/intelligence/service";
 import { catalog } from "@/content/curriculum";
 import { topologicalOrder } from "@/modules/curriculum/graph";
 import { lessonsTeaching } from "@/modules/curriculum/queries";
@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Competency map" };
 
 export default async function CompetencyMapPage() {
   const owner = await requireOwner();
-  const evidence = await getEvidenceByCompetency(owner.id);
+  const states = await getCompetencyStates(owner.id);
   const byId = new Map(catalog.competencies.map((c) => [c.id, c]));
   const ordered = topologicalOrder(catalog.competencies).map(
     (id) => byId.get(id)!,
@@ -33,7 +33,8 @@ export default async function CompetencyMapPage() {
         <h1 className="font-serif text-3xl font-semibold">Competency map</h1>
         <p className="text-ink-muted">
           Competencies are what you can do, not lessons you have opened. They
-          are listed with prerequisites first.
+          are listed with prerequisites first. Status comes only from your
+          answers; opening or completing a lesson never raises it.
         </p>
       </header>
 
@@ -77,14 +78,28 @@ export default async function CompetencyMapPage() {
                     </span>
                   ))}
                 </dd>
-                <dt className="text-ink-muted">Evidence</dt>
+                <dt className="text-ink-muted">Your evidence</dt>
                 <dd>
-                  {(() => {
-                    const e = evidence.get(c.id);
-                    return e
-                      ? `${e.correct} correct of ${e.answers} answers. This is a raw count, not a mastery score.`
-                      : "No answers yet.";
-                  })()}
+                  <MasteryBadge status={states.get(c.id)!.status} />{" "}
+                  <span className="text-ink-muted">
+                    {states.get(c.id)!.explanation}
+                  </span>
+                  {states.get(c.id)!.missing.length > 0 && (
+                    <ul className="mt-1 list-inside list-disc text-ink-muted">
+                      {states.get(c.id)!.missing.map((m) => (
+                        <li key={m}>{m}</li>
+                      ))}
+                    </ul>
+                  )}
+                </dd>
+                <dt className="text-ink-muted">Confidence</dt>
+                <dd>
+                  {states.get(c.id)!.confidence} (from {states.get(c.id)!.answers}{" "}
+                  answers). Retention:{" "}
+                  {states.get(c.id)!.retention === "unknown"
+                    ? "not enough review answers to estimate"
+                    : `${states.get(c.id)!.retention} (an estimate from review answers)`}
+                  .
                 </dd>
               </dl>
             </li>

@@ -15,6 +15,8 @@ import {
 } from "@/modules/curriculum/queries";
 import { contentStatusInfo } from "@/modules/curriculum/schema";
 import { lessonIdFromSlug, lessonSlug } from "@/modules/curriculum/slug";
+import { isMet } from "@/modules/intelligence/mastery";
+import { getCompetencyStates } from "@/modules/intelligence/service";
 import { buildLessonQuestions, toPublicQuestion } from "@/modules/learning/questions";
 import {
   getLessonStatuses,
@@ -38,10 +40,14 @@ export default async function LessonPage({ params }: Props) {
 
   const owner = await requireOwner();
   const settings = await getSettings(owner.id);
-  const [statuses, statsMap] = await Promise.all([
+  const [statuses, statsMap, states] = await Promise.all([
     getLessonStatuses(owner.id),
     getQuestionStats(owner.id, lesson.id),
+    getCompetencyStates(owner.id),
   ]);
+  const met = new Set(
+    [...states].filter(([, st]) => isMet(st.status)).map(([id]) => id),
+  );
   const progress = statuses.get(lesson.id) ?? "not_started";
   const questions = buildLessonQuestions(catalog, lesson.id);
   const stats = Object.fromEntries(statsMap);
@@ -49,7 +55,7 @@ export default async function LessonPage({ params }: Props) {
 
   const items = lessonItems(catalog, lesson.id);
   const taught = lessonCompetencies(catalog, lesson);
-  const availability = availabilityFor(catalog, lesson);
+  const availability = availabilityFor(catalog, lesson, met);
   const next = catalog.lessons
     .filter((l) => l.unitId === lesson.unitId && l.order > lesson.order)
     .sort((a, b) => a.order - b.order)[0];
@@ -125,8 +131,8 @@ export default async function LessonPage({ params }: Props) {
           <ul className="mt-2 list-inside list-disc text-sm text-ink-muted">
             {availability.prerequisites.map((p) => (
               <li key={p.id}>
-                {p.title} · not yet demonstrated (progress tracking starts in
-                Phase 2)
+                {p.title} ·{" "}
+                {met.has(p.id) ? "met" : "not yet demonstrated"}
               </li>
             ))}
           </ul>
