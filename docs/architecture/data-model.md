@@ -19,11 +19,18 @@ The specification (section 9.1) lists about 35 conceptual entities. SNS builds t
 | 0 ✅ | `0000_phase0_owner_and_settings` | `owner_profile`, `user_settings` |
 | 1 ✅ | `0001_curriculum_foundation` | `learning_stage`, `curriculum_module`, `unit`, `lesson`, `learning_item`, `competency`, `competency_prerequisite`, `content_competency`, `content_reference`, `content_release` |
 | 2 ✅ | `0002_learning_loop` | `lesson_progress`, `question_response`, `competency_evidence` (questions are generated from content, so no question tables; see ADR 0003) |
-| 3 | `0003_review_and_intelligence` | `review_item`, `review_event`, `mastery_snapshot`, `recommendation_event`, `study_plan`, `study_session` |
+| 3 ✅ | `0003_review_and_mastery` | `review_item`, `review_log`, `question_response.source` (mastery is computed from evidence, not stored; snapshots, recommendations and study plans arrive in 0.5.0) |
 | 4 | `0004_games_and_simulations` | `game_definition`, `game_attempt`, `simulation_scenario`, `simulation_node`, `simulation_attempt` |
 | 5 | `0005_exams` | `exam_blueprint`, `exam_attempt`, `exam_response` |
 
 Curriculum content (lessons, questions, scenarios) is developer-managed and loaded by repeatable, non-destructive seed scripts. Seeding never touches learning history.
+
+## Implemented in Phase 3 (part 1)
+
+- `review_item`: the current schedule for one question per owner (ease, interval, repetitions, lapses, due time). Primary key is owner plus question ID.
+- `review_log`: one row per review answer with the schedule before and after, the grade, whether the learner chose a confidence rating, and whether the answer changed the schedule. This is the item-level history that lets the algorithm be tuned or replaced.
+- `question_response.source` (`practice` or `review`): lets the mastery model weigh review separately.
+- Mastery is derived on read from `competency_evidence` joined to responses, by a pure model, so changing thresholds never needs a data migration.
 
 ## Implemented in Phase 2
 

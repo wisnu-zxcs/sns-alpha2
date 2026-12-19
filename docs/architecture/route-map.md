@@ -15,6 +15,7 @@ Source of truth in code: `src/modules/navigation/routes.ts`. A test fails if an 
 | `/learn/[lessonId]` | Owner | One lesson (slug maps to `lesson.<slug>`) |
 | `/learn/competencies` | Owner | Competency map with prerequisites |
 | `/references` | Owner | Content release, status meanings, references |
+| `/review` | Owner | Review queue, due and "review anyway" sessions, per-skill summary |
 
 ## Planned
 
@@ -22,7 +23,6 @@ Source of truth in code: `src/modules/navigation/routes.ts`. A test fails if an 
 | --- | --- | --- | --- |
 | Learn (exercises) | 学習 | 2 | Learning Studio, exercises, saved progress |
 | Practice | 練習 | 3 | Balanced, weakness-aware deliberate practice |
-| Review | 復習 | 3 | SM-2-inspired scheduler, due queue |
 | Simulate | シミュレーション | 4 | Deterministic branching scenarios |
 | Game Zone | ゲーム | 4 | Optional; never gates progress |
 | Exams | 試験 | 5 | Blueprints, timed attempts, readiness with coverage |
