@@ -75,7 +75,7 @@ export function SettingsForm({ values }: { values: SettingsInput }) {
             defaultChecked={values.readingFocus}
             className="size-5 accent-[var(--primary)]"
           />
-          <span>Reading focus mode (saved now; takes effect with exercises in Phase 2)</span>
+          <span>Reading focus mode (saved, not used by lessons yet)</span>
         </label>
       </fieldset>
 

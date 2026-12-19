@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ItemCard } from "@/components/learning/item-card";
 import { Jp } from "@/components/learning/jp-text";
-import { StatusBadge, Tag } from "@/components/learning/status-badge";
+import { Practice } from "@/components/learning/practice";
+import { ProgressBadge, StatusBadge, Tag } from "@/components/learning/status-badge";
 import { catalog } from "@/content/curriculum";
 import { requireOwner } from "@/lib/auth/owner";
 import {
@@ -14,7 +15,13 @@ import {
 } from "@/modules/curriculum/queries";
 import { contentStatusInfo } from "@/modules/curriculum/schema";
 import { lessonIdFromSlug, lessonSlug } from "@/modules/curriculum/slug";
+import { buildLessonQuestions, toPublicQuestion } from "@/modules/learning/questions";
+import {
+  getLessonStatuses,
+  getQuestionStats,
+} from "@/modules/learning/service";
 import { getSettings } from "@/modules/settings/service";
+import { completeLessonAction, reopenLessonAction } from "../actions";
 
 type Props = { params: Promise<{ lessonId: string }> };
 
@@ -31,6 +38,14 @@ export default async function LessonPage({ params }: Props) {
 
   const owner = await requireOwner();
   const settings = await getSettings(owner.id);
+  const [statuses, statsMap] = await Promise.all([
+    getLessonStatuses(owner.id),
+    getQuestionStats(owner.id, lesson.id),
+  ]);
+  const progress = statuses.get(lesson.id) ?? "not_started";
+  const questions = buildLessonQuestions(catalog, lesson.id);
+  const stats = Object.fromEntries(statsMap);
+  const solved = questions.filter((q) => statsMap.get(q.id)?.everCorrect).length;
 
   const items = lessonItems(catalog, lesson.id);
   const taught = lessonCompetencies(catalog, lesson);
@@ -59,6 +74,7 @@ export default async function LessonPage({ params }: Props) {
         <p className="text-ink-muted">{lesson.summary}</p>
         <div className="flex flex-wrap gap-2">
           <StatusBadge status={lesson.status} />
+          <ProgressBadge status={progress} />
           <Tag>~{lesson.estimatedMinutes} min</Tag>
           {lesson.levelTags.map((t) => (
             <Tag key={t}>{t}</Tag>
@@ -146,6 +162,43 @@ export default async function LessonPage({ params }: Props) {
         </p>
       </section>
 
+      {questions.length > 0 && (
+        <section aria-labelledby="practice" className="space-y-3">
+          <h2 id="practice" className="font-serif text-xl font-semibold">
+            Practice
+          </h2>
+          <p className="text-sm text-ink-muted">
+            {solved} of {questions.length} questions answered correctly so far.
+            Wrong answers explain the right one and can be retried. Every
+            attempt is saved as evidence, but practice results are not a
+            mastery score.
+          </p>
+          <Practice questions={questions.map(toPublicQuestion)} stats={stats} />
+        </section>
+      )}
+
+      <section className="rounded-2xl border border-line bg-surface p-5 text-sm">
+        <h2 className="mb-1 font-serif text-lg font-semibold">
+          Finish this lesson
+        </h2>
+        <p className="text-ink-muted">
+          Marking a lesson complete records that you finished studying it. It
+          does not claim that you have mastered the skills.
+        </p>
+        <form
+          action={progress === "completed" ? reopenLessonAction : completeLessonAction}
+          className="mt-3"
+        >
+          <input type="hidden" name="lessonId" value={lesson.id} />
+          <button
+            type="submit"
+            className="min-h-11 rounded-xl border border-line bg-surface-2 px-4 py-2 font-semibold hover:bg-line"
+          >
+            {progress === "completed" ? "Reopen lesson" : "Mark lesson complete"}
+          </button>
+        </form>
+      </section>
+
       <section className="rounded-2xl border border-line bg-surface p-5 text-sm">
         <h2 className="mb-1 font-serif text-lg font-semibold">Next step</h2>
         <p>{lesson.nextStep}</p>
@@ -159,10 +212,6 @@ export default async function LessonPage({ params }: Props) {
             </Link>
           </p>
         )}
-        <p className="mt-2 text-ink-muted">
-          Exercises and saved progress arrive in Phase 2. Nothing you do here
-          is recorded yet.
-        </p>
       </section>
 
       <p className="text-xs text-ink-muted">

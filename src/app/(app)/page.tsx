@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { catalog } from "@/content/curriculum";
+import { requireOwner } from "@/lib/auth/owner";
 import { appVersion, currentPhase } from "@/lib/version";
+import { getLessonStatuses } from "@/modules/learning/service";
 import { curriculumTree } from "@/modules/curriculum/queries";
 import { lessonSlug } from "@/modules/curriculum/slug";
 
-const firstLesson = curriculumTree(catalog)[0].modules[0].units[0].lessons[0];
+const orderedLessons = curriculumTree(catalog).flatMap((s) =>
+  s.modules.flatMap((m) => m.units.flatMap((u) => u.lessons)),
+);
 
 function Card({
   title,
@@ -21,7 +25,11 @@ function Card({
   );
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const owner = await requireOwner();
+  const statuses = await getLessonStatuses(owner.id);
+  const next = orderedLessons.find((l) => statuses.get(l.id) !== "completed");
+  const started = statuses.size > 0;
   return (
     <div className="space-y-6">
       <header>
@@ -38,28 +46,40 @@ export default function HomePage() {
         <p className="font-semibold">ℹ Early build · v{appVersion}</p>
         <p>
           SNS is being built in tested stages. You are on {currentPhase}. You
-          can read the beginner path, but exercises and progress tracking do
-          not exist yet, so nothing here shows progress that does not exist.
+          can study the beginner path and practise with saved answers.
+          Mastery, review scheduling and recommendations do not exist yet, so
+          nothing here claims more than your saved activity shows.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Card title="Continue learning">
-          <p>
-            Start at the beginning of the beginner path. Your place is not
-            saved yet; that arrives with the learning loop in Phase 2.
-          </p>
-          <Link
-            href={`/learn/${lessonSlug(firstLesson.id)}`}
-            className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-hover"
-          >
-            Open: {firstLesson.title}
-          </Link>
+          {next ? (
+            <>
+              <p>
+                {started
+                  ? "Pick up at the next lesson you have not completed."
+                  : "Start at the beginning of the beginner path."}
+              </p>
+              <Link
+                href={`/learn/${lessonSlug(next.id)}`}
+                className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-hover"
+              >
+                Open: {next.title}
+              </Link>
+            </>
+          ) : (
+            <p>
+              You have marked every lesson in the beginner path complete. More
+              lessons will be added in later releases.
+            </p>
+          )}
         </Card>
         <Card title="Current stage">
           <p>
-            Not started. Your stage will come from your own evidence once the
-            learning loop exists.
+            {started
+              ? `${[...statuses.values()].filter((v) => v === "completed").length} of ${orderedLessons.length} lessons marked complete. A stage level based on mastery is not available yet.`
+              : "Not started. Lesson completion will show here."}
           </p>
         </Card>
         <Card title="Due reviews">
@@ -78,6 +98,8 @@ export default function HomePage() {
           <li>Owner-only sign-in (public sign-up is closed)</li>
           <li>Your display preferences, saved in your database</li>
           <li>A small beginner path with prerequisite-aware lessons</li>
+          <li>Practice questions with explained answers, saved as evidence</li>
+          <li>Lesson completion, kept separate from mastery</li>
           <li>Honest content status labels and a competency map</li>
           <li>Version history under About &amp; Changelog</li>
         </ul>

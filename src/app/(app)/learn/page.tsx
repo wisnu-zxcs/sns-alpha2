@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { StatusBadge, Tag } from "@/components/learning/status-badge";
+import { ProgressBadge, StatusBadge, Tag } from "@/components/learning/status-badge";
+import { requireOwner } from "@/lib/auth/owner";
+import { getLessonStatuses } from "@/modules/learning/service";
 import { Jp } from "@/components/learning/jp-text";
 import { catalog } from "@/content/curriculum";
 import { availabilityFor, curriculumTree } from "@/modules/curriculum/queries";
@@ -9,7 +11,9 @@ import { lessonSlug } from "@/modules/curriculum/slug";
 
 export const metadata: Metadata = { title: "Learn" };
 
-export default function LearnPage() {
+export default async function LearnPage() {
+  const owner = await requireOwner();
+  const statuses = await getLessonStatuses(owner.id);
   const tree = curriculumTree(catalog);
 
   return (
@@ -96,6 +100,9 @@ export default function LearnPage() {
                           </p>
                           <div className="mt-2 flex flex-wrap gap-2">
                             <StatusBadge status={lesson.status} />
+                            <ProgressBadge
+                              status={statuses.get(lesson.id) ?? "not_started"}
+                            />
                             <Tag>
                               {availability.state === "ready"
                                 ? "Ready"
