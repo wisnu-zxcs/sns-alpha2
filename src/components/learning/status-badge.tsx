@@ -31,3 +31,26 @@ export function Tag({ children }: { children: React.ReactNode }) {
     </span>
   );
 }
+
+const progressInfo = {
+  not_started: { icon: "○", label: "Not started", tone: "bg-surface-2 text-ink-muted" },
+  in_progress: { icon: "◐", label: "In progress", tone: "bg-info-bg text-info-ink" },
+  completed: { icon: "●", label: "Completed", tone: "bg-success-bg text-success-ink" },
+} as const;
+
+/** Lesson progress. Completion is not mastery; the label says only what was done. */
+export function ProgressBadge({
+  status,
+}: {
+  status: keyof typeof progressInfo;
+}) {
+  const info = progressInfo[status];
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${info.tone}`}
+    >
+      <span aria-hidden="true">{info.icon}</span>
+      {info.label}
+    </span>
+  );
+}

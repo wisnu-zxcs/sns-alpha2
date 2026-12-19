@@ -11,7 +11,28 @@ The format follows the principles of [Keep a Changelog](https://keepachangelog.c
 
 ### Planned
 
-- Phase 2: Learning Studio, exercises and answer evaluation, saved progress, evidence, and completion separated from mastery.
+- Phase 3: spaced review, a mastery model that reads the evidence, weakness detection, and explainable recommendations.
+
+## [App 0.3.0] - 2026-12-19
+
+Phase 2: the core learning loop. You can practise, get explained feedback, and have your activity saved. There is no mastery score yet.
+
+### Added
+
+- Multiple-choice practice on every beginner lesson, generated deterministically from the curriculum (sound, character and meaning questions) with no AI at runtime.
+- Server-side answer evaluation: the browser never receives the answer and cannot choose what counts as correct.
+- Explained feedback with retry; every attempt is saved.
+- Saved lesson progress (not started, in progress, completed) with an explicit "Mark lesson complete" and "Reopen lesson".
+- Migration `0002_learning_loop`: `lesson_progress`, `question_response` and `competency_evidence`.
+- Per-competency evidence counts on the competency map, labelled as raw counts and not mastery.
+- Home shows the next lesson you have not completed and how many are complete.
+- Tests for question generation (uniqueness, determinism, no answer leakage, kana you have not met are never options) and answer evaluation.
+- Architecture decision record 0003.
+
+### Changed
+
+- Lesson pages no longer say that nothing is recorded; they separate completion from mastery.
+- Reading focus is described as saved but not yet used by lessons.
 
 ## [App 0.2.0] - 2026-12-19
 

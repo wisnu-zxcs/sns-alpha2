@@ -18,12 +18,21 @@ The specification (section 9.1) lists about 35 conceptual entities. SNS builds t
 | --- | --- | --- |
 | 0 ✅ | `0000_phase0_owner_and_settings` | `owner_profile`, `user_settings` |
 | 1 ✅ | `0001_curriculum_foundation` | `learning_stage`, `curriculum_module`, `unit`, `lesson`, `learning_item`, `competency`, `competency_prerequisite`, `content_competency`, `content_reference`, `content_release` |
-| 2 | `0002_learning_loop` | `question`, `question_option`, `answer_key`, `lesson_progress`, `exercise_attempt`, `question_response`, `competency_evidence`, `activity_event` |
+| 2 ✅ | `0002_learning_loop` | `lesson_progress`, `question_response`, `competency_evidence` (questions are generated from content, so no question tables; see ADR 0003) |
 | 3 | `0003_review_and_intelligence` | `review_item`, `review_event`, `mastery_snapshot`, `recommendation_event`, `study_plan`, `study_session` |
 | 4 | `0004_games_and_simulations` | `game_definition`, `game_attempt`, `simulation_scenario`, `simulation_node`, `simulation_attempt` |
 | 5 | `0005_exams` | `exam_blueprint`, `exam_attempt`, `exam_response` |
 
 Curriculum content (lessons, questions, scenarios) is developer-managed and loaded by repeatable, non-destructive seed scripts. Seeding never touches learning history.
+
+## Implemented in Phase 2
+
+Learner history. Completion and evidence are separate on purpose; neither claims mastery.
+
+- `lesson_progress`: one row per owner and lesson, `in_progress` or `completed` (a CHECK requires `completed_at` when completed).
+- `question_response`: one immutable row per submitted answer with question ID (`<itemId>#<kind>`), selected item, correctness and attempt number.
+- `competency_evidence`: one row per competency the answered item develops, linked to its response.
+- All three reference the owner (cascade) and content IDs (restrict), so content cannot be removed while history refers to it.
 
 ## Implemented in Phase 1
 

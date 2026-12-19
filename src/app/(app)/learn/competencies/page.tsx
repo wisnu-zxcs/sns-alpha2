@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { StatusBadge, Tag } from "@/components/learning/status-badge";
+import { requireOwner } from "@/lib/auth/owner";
+import { getEvidenceByCompetency } from "@/modules/learning/service";
 import { catalog } from "@/content/curriculum";
 import { topologicalOrder } from "@/modules/curriculum/graph";
 import { lessonsTeaching } from "@/modules/curriculum/queries";
@@ -12,7 +14,9 @@ import { lessonSlug } from "@/modules/curriculum/slug";
 
 export const metadata: Metadata = { title: "Competency map" };
 
-export default function CompetencyMapPage() {
+export default async function CompetencyMapPage() {
+  const owner = await requireOwner();
+  const evidence = await getEvidenceByCompetency(owner.id);
   const byId = new Map(catalog.competencies.map((c) => [c.id, c]));
   const ordered = topologicalOrder(catalog.competencies).map(
     (id) => byId.get(id)!,
@@ -74,7 +78,14 @@ export default function CompetencyMapPage() {
                   ))}
                 </dd>
                 <dt className="text-ink-muted">Evidence</dt>
-                <dd>None yet. Evidence recording starts in Phase 2.</dd>
+                <dd>
+                  {(() => {
+                    const e = evidence.get(c.id);
+                    return e
+                      ? `${e.correct} correct of ${e.answers} answers. This is a raw count, not a mastery score.`
+                      : "No answers yet.";
+                  })()}
+                </dd>
               </dl>
             </li>
           );

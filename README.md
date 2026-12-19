@@ -77,7 +77,7 @@ Roadmap boxes are ticked only when a capability is genuinely implemented and tes
 
 - [x] **Foundation**: private app shell, design system, initial data model, owner-only access, version control
 - [x] **Curriculum**: competency map, content structure, and beginner learning path
-- [ ] **Core learning loop**: lessons, exercises, saved progress, and evidence
+- [x] **Core learning loop**: lessons, exercises, saved progress, and evidence
 - [ ] **Review & intelligence**: spaced repetition, weakness detection, explainable recommendations
 - [ ] **Games & simulations**: optional Game Zone and deterministic scenario engine
 - [ ] **Exam Center**: structured practice exams and readiness insights
@@ -87,9 +87,9 @@ Roadmap boxes are ticked only when a capability is genuinely implemented and tes
 
 ## Project status
 
-<sub>App 0.2.0 · Phase 1 curriculum · Specification 2.0.0 · 19 December 2026</sub>
+<sub>App 0.3.0 · Phase 2 learning loop · Specification 2.0.0 · 19 December 2026</sub>
 
-The application shell, owner-only sign-in, settings, database foundation, and a small read-only beginner path work. **All content is an AI draft that a person has not reviewed (Provisional)**, and there are no exercises or saved progress yet. The roadmap describes intended work, not features that already exist.
+The application shell, owner-only sign-in, settings, database foundation, a small beginner path, multiple-choice practice, and saved progress and evidence work. **All content is an AI draft that a person has not reviewed (Provisional)**, and there is no mastery model, review scheduling or recommendations yet. The roadmap describes intended work, not features that already exist.
 
 ## Getting started
 
@@ -104,6 +104,12 @@ npm run dev
 Useful commands: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run db:generate`, `npm run content:seed`. Environment variables, migrations, and backup are covered in [`docs/operations.md`](./docs/operations.md).
 
 ## Latest Updates
+
+### App 0.3.0 — 2026-12-19
+
+- Multiple-choice practice with explained feedback and retry, evaluated on the server.
+- Saved lesson progress and per-answer evidence; completion is kept separate from mastery.
+- Migration `0002_learning_loop`.
 
 ### App 0.2.0 — 2026-12-19
 
