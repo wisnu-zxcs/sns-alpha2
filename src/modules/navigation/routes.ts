@@ -65,8 +65,8 @@ export const primaryNav: readonly NavItem[] = [
     label: "Game Zone",
     labelJa: "ゲーム",
     description: "Optional playful practice",
-    status: "planned",
-    plannedPhase: "Phase 4",
+    status: "available",
+    href: "/games",
   },
   {
     id: "exams",

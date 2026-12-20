@@ -180,6 +180,16 @@ export default async function LessonPage({ params }: Props) {
             mastery score.
           </p>
           <Practice questions={questions.map(toPublicQuestion)} stats={stats} />
+          <p className="mt-4 text-sm">
+            Want a break?{" "}
+            <Link
+              className="underline"
+              href={`/games/kotoba-quest?band=familiar&lesson=${lesson.id}`}
+            >
+              Play a quick match with this lesson
+            </Link>{" "}
+            (optional; it never affects lesson progress).
+          </p>
         </section>
       )}
 
