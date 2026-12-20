@@ -10,10 +10,12 @@ function QuestionCard({
   question,
   index,
   stats,
+  reason,
 }: {
   question: PublicQuestion;
   index: number;
   stats?: { attempts: number; everCorrect: boolean };
+  reason?: string;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [result, setResult] = useState<AnswerResult | null>(null);
@@ -34,6 +36,9 @@ function QuestionCard({
         <legend className="mb-1 w-full text-sm text-ink-muted">
           Question {index + 1}. {question.prompt}
         </legend>
+        {reason && (
+          <p className="text-xs font-semibold text-ink-muted">Why this question: {reason}</p>
+        )}
         {question.promptJa && (
           <p className="text-3xl" lang="ja">
             <span className="jp">{question.promptJa}</span>
@@ -105,14 +110,17 @@ function QuestionCard({
 export function Practice({
   questions,
   stats,
+  reasons,
 }: {
   questions: PublicQuestion[];
   stats: Stats;
+  /** Optional: why each question was chosen, keyed by question id. */
+  reasons?: Record<string, string>;
 }) {
   return (
     <ol className="space-y-3">
       {questions.map((q, i) => (
-        <QuestionCard key={q.id} question={q} index={i} stats={stats[q.id]} />
+        <QuestionCard key={q.id} question={q} index={i} stats={stats[q.id]} reason={reasons?.[q.id]} />
       ))}
     </ol>
   );

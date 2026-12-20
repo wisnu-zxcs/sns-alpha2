@@ -40,9 +40,9 @@ export const primaryNav: readonly NavItem[] = [
     id: "practice",
     label: "Practice",
     labelJa: "練習",
-    description: "Deliberate exercises",
-    status: "planned",
-    plannedPhase: "Phase 3",
+    description: "Mixed practice that targets weak and due skills",
+    status: "available",
+    href: "/practice",
   },
   {
     id: "review",
@@ -81,8 +81,8 @@ export const primaryNav: readonly NavItem[] = [
     label: "Progress",
     labelJa: "進捗",
     description: "Evidence-based progress and recommendations",
-    status: "planned",
-    plannedPhase: "Phase 3",
+    status: "available",
+    href: "/progress",
   },
 ];
 
