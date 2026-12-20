@@ -19,6 +19,13 @@ export const masteryConfig = {
     spacedReviewGapHours: 20,
   },
   confidence: { medium: 5, high: 10 },
+  /**
+   * Game answers are supporting evidence only (specification 4.5). At most
+   * this share of structured (practice + review) answers may be matched by
+   * counted game answers, so grinding a game cannot manufacture mastery.
+   * With no structured answers, no game answer counts at all.
+   */
+  game: { maxShare: 0.25 },
   retention: {
     minReviewAnswers: 3,
     window: 6,
@@ -30,7 +37,7 @@ export const masteryConfig = {
 export type EvidenceEvent = {
   isCorrect: boolean;
   at: Date;
-  source: "practice" | "review";
+  source: "practice" | "review" | "game";
 };
 
 export const masteryStatusValues = [
@@ -85,6 +92,9 @@ export type CompetencyState = {
   missing: string[];
   explanation: string;
   lastAnswerAt: Date | null;
+  /** Game answers recorded, and how many of them the cap lets count. */
+  gameAnswers: number;
+  gameCounted: number;
 };
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
@@ -111,11 +121,18 @@ function retentionFor(events: EvidenceEvent[]): RetentionStatus {
  * Turns the answers for one competency into a state with reasons.
  * `contentStatus` matters: experimental content cannot confer mastery.
  */
-export function computeCompetencyState(
+function computeCore(
   rawEvents: readonly EvidenceEvent[],
   contentStatus: ContentStatus = "provisional",
 ): CompetencyState {
-  const events = [...rawEvents].sort((a, b) => a.at.getTime() - b.at.getTime());
+  const sorted = [...rawEvents].sort((a, b) => a.at.getTime() - b.at.getTime());
+  const structured = sorted.filter((e) => e.source !== "game");
+  const games = sorted.filter((e) => e.source === "game");
+  const gameCap = Math.floor(structured.length * masteryConfig.game.maxShare);
+  const countedGames = gameCap > 0 ? games.slice(-gameCap) : [];
+  const events = [...structured, ...countedGames].sort(
+    (a, b) => a.at.getTime() - b.at.getTime(),
+  );
   const answers = events.length;
   const correct = events.filter((e) => e.isCorrect).length;
   const reviewAnswers = events.filter((e) => e.source === "review").length;
@@ -132,6 +149,8 @@ export function computeCompetencyState(
     answers, correct, reviewAnswers,
     recentCount: recent.length, recentAccuracy,
     confidence, retention, lastAnswerAt,
+    gameAnswers: games.length,
+    gameCounted: countedGames.length,
   };
 
   if (answers === 0) {
@@ -202,6 +221,20 @@ export function computeCompetencyState(
     missing,
     explanation: `Practising: ${correct} correct of ${answers} answers so far.`,
   };
+}
+
+/** Same as the core model, with a visible note about game evidence. */
+export function computeCompetencyState(
+  rawEvents: readonly EvidenceEvent[],
+  contentStatus: ContentStatus = "provisional",
+): CompetencyState {
+  const st = computeCore(rawEvents, contentStatus);
+  if (st.gameAnswers === 0) return st;
+  const note =
+    st.gameCounted === st.gameAnswers
+      ? `${st.gameAnswers} game ${st.gameAnswers === 1 ? "answer" : "answers"} counted as supporting evidence.`
+      : `${st.gameAnswers} game answers recorded; only ${st.gameCounted} count (games are capped at ${pct(masteryConfig.game.maxShare)} of your practice and review answers).`;
+  return { ...st, explanation: `${st.explanation} ${note}` };
 }
 
 /** Skills a lesson may treat as "met" for suggestions (never a lock). */

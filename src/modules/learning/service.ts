@@ -53,7 +53,7 @@ export async function recordAnswer(
   questionId: string,
   selectedItemId: string,
   result: Correct,
-  source: "practice" | "review" = "practice",
+  source: "practice" | "review" | "game" = "practice",
   now: Date = new Date(),
 ): Promise<RecordedAnswer> {
   const db = getDb();
@@ -86,7 +86,11 @@ export async function recordAnswer(
   let next: { state: ReviewState; dueAt: Date } | null = null;
   let scheduled = true;
   const beforeState = existing ? stateOf(existing) : initialState;
-  if (source === "practice") {
+  if (source === "game") {
+    // Games never create or move review schedules (specification 4.5: they
+    // are supporting evidence only).
+    scheduled = false;
+  } else if (source === "practice") {
     next = applyPractice(existing ? stateOf(existing) : null, result.correct, now);
   } else {
     const due = existing === null || existing.dueAt.getTime() <= now.getTime();
@@ -121,12 +125,15 @@ export async function recordAnswer(
     );
   }
   // Starting practice marks the lesson in progress; never undoes "completed".
-  writes.push(
-    db
-      .insert(lessonProgress)
-      .values({ ownerId, lessonId: result.lessonId })
-      .onConflictDoNothing(),
-  );
+  // Games do not touch lesson progress: they must never gate or move the path.
+  if (source !== "game") {
+    writes.push(
+      db
+        .insert(lessonProgress)
+        .values({ ownerId, lessonId: result.lessonId })
+        .onConflictDoNothing(),
+    );
+  }
   if (next) {
     writes.push(
       db

@@ -81,9 +81,12 @@ async function loadRecords(ownerId: string): Promise<ResponseRecord[]> {
     .where(eq(questionResponse.ownerId, ownerId));
   const out: ResponseRecord[] = [];
   for (const r of rows) {
+    // Weakness, errors and recommendations use structured evidence only;
+    // low-pressure game answers are supporting evidence in mastery (capped).
+    if (r.source === "game") continue;
     const parsed = parseQuestionId(r.questionId);
     if (!parsed) continue;
-    out.push({ ...r, kind: parsed.kind });
+    out.push({ ...r, source: r.source, kind: parsed.kind });
   }
   return out.sort(byTime);
 }
