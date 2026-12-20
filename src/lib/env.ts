@@ -21,3 +21,8 @@ export function databaseUrl(): string {
 export function ownerEmail(): string {
   return required("OWNER_EMAIL");
 }
+
+/** Secret used to seal game tokens (reuses the existing server-only secret). */
+export function sealSecret(): string {
+  return required("NEON_AUTH_COOKIE_SECRET");
+}
