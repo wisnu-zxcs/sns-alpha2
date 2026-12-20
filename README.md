@@ -79,7 +79,7 @@ Roadmap boxes are ticked only when a capability is genuinely implemented and tes
 - [x] **Curriculum**: competency map, content structure, and beginner learning path
 - [x] **Core learning loop**: lessons, exercises, saved progress, and evidence
 - [x] **Review & intelligence**: spaced repetition and mastery (0.4.0); weakness detection, explainable recommendations, the Learning Intelligence Center and weakness-aware Practice (0.5.0)
-- [ ] **Games & simulations**: optional Game Zone and deterministic scenario engine
+- [ ] **Games & simulations**: optional Game Zone (Kotoba Quest and Nihongo Detective, capped evidence, done in 0.6.0); deterministic scenario engine (next)
 - [ ] **Exam Center**: structured practice exams and readiness insights
 - [ ] **SSW integration**: progressive Food Manufacturing language and domain learning
 - [ ] **Daily experience**: study planner, accessibility, responsive polish, and data backup
@@ -87,7 +87,7 @@ Roadmap boxes are ticked only when a capability is genuinely implemented and tes
 
 ## Project status
 
-<sub>App 0.5.0 · Phase 3 review and intelligence · Specification 2.0.0 · 20 December 2026</sub>
+<sub>App 0.6.0 · Phase 4 Game Zone · Specification 2.0.0 · 20 December 2026</sub>
 
 The application shell, owner-only sign-in, settings, database foundation, a small beginner path, multiple-choice practice, and saved progress and evidence work. **All content is an AI draft that a person has not reviewed (Provisional)**, and mastery, review scheduling and recommendations come only from your saved answers by fixed rules, with no AI at runtime. A daily study plan is not built yet. The roadmap describes intended work, not features that already exist.
 
@@ -104,6 +104,12 @@ npm run dev
 Useful commands: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run db:generate`, `npm run content:seed`. Environment variables, migrations, and backup are covered in [`docs/operations.md`](./docs/operations.md).
 
 ## Latest Updates
+
+### App 0.6.0 — 2026-12-20
+
+- Game Zone: Kotoba Quest and Nihongo Detective, with Familiar, Challenge and Mastery Challenge bands and a lesson mini-game.
+- Game answers are capped, visible supporting evidence; they never move review schedules or lesson progress.
+- Migration `0004_game_evidence`.
 
 ### App 0.5.0 — 2026-12-20
 

@@ -37,6 +37,7 @@ export const questionKindEnum = pgEnum("question_kind", [
 export const responseSourceEnum = pgEnum("response_source", [
   "practice",
   "review",
+  "game",
 ]);
 
 export const lessonProgress = pgTable(

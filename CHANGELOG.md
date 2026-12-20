@@ -11,7 +11,32 @@ The format follows the principles of [Keep a Changelog](https://keepachangelog.c
 
 ### Planned
 
-- Phase 4: Game Zone and Simulation Lab.
+- Phase 4, part 2 (App 0.7.0): Simulation Lab with deterministic branching scenarios.
+
+## [App 0.6.0] - 2026-12-20
+
+Phase 4, part 1: the Game Zone. Games are optional, use only material you have met, and never gate the curriculum.
+
+### Added
+
+- Game Zone hub explaining how games count as evidence, with three bands: Familiar, Challenge and Mastery Challenge.
+- **Kotoba Quest**: match four clues to their readings or meanings.
+- **Nihongo Detective**: read six claims and spot which contain a mistake.
+- Lesson mini-game: each lesson with practice links to a quick Kotoba Quest limited to that lesson.
+- Capped game evidence: game answers are saved as supporting evidence and counted in mastery for at most 25% as many answers as your practice and review answers. With no practice or review evidence, none count. Games never create or move review schedules or lesson progress, and are excluded from weakness and error analysis. Skill explanations state how many game answers counted.
+- Round answers are sealed (AES-256-GCM) so the browser cannot read or forge what counts as correct.
+- Migration `0004_game_evidence`: adds `game` to the `response_source` enum (no new tables).
+- Tests for sealing, pool bands, both games and the evidence cap (18), and architecture decision record 0006.
+
+### Changed
+
+- Game Zone is now an available navigation area.
+
+### Known limitations
+
+- Listening Café has no audio yet, and Sentence Atelier needs new authored content; neither is built.
+- Game history is stored only as capped evidence; there is no separate game score or leaderboard by design.
+- The Simulation Lab is not built yet (App 0.7.0).
 
 ## [App 0.5.0] - 2026-12-20
 
