@@ -2,9 +2,8 @@ import Link from "next/link";
 import { catalog } from "@/content/curriculum";
 import { requireOwner } from "@/lib/auth/owner";
 import { appVersion, currentPhase } from "@/lib/version";
-import { getLessonStatuses } from "@/modules/learning/service";
+import { getIntelligenceSnapshot } from "@/modules/intelligence/service";
 import { describeInterval } from "@/modules/review/scheduler";
-import { getReviewSummary } from "@/modules/review/service";
 import { curriculumTree } from "@/modules/curriculum/queries";
 import { lessonSlug } from "@/modules/curriculum/slug";
 
@@ -29,10 +28,11 @@ function Card({
 
 export default async function HomePage() {
   const owner = await requireOwner();
-  const [statuses, review] = await Promise.all([
-    getLessonStatuses(owner.id),
-    getReviewSummary(owner.id),
-  ]);
+  const snapshot = await getIntelligenceSnapshot(owner.id);
+  const statuses = snapshot.lessonStatuses;
+  const review = snapshot.review;
+  const top = snapshot.recommendations[0];
+  const attention = [...snapshot.weaknesses].filter(([, w]) => w.level !== "none");
   const next = orderedLessons.find((l) => statuses.get(l.id) !== "completed");
   const started = statuses.size > 0;
   return (
@@ -52,9 +52,8 @@ export default async function HomePage() {
         <p>
           SNS is being built in tested stages. You are on {currentPhase}. You
           can study the beginner path, practise, and review on a schedule.
-          Mastery status comes only from your answers. Recommendations and the
-          Learning Intelligence Center are not built yet, so nothing here
-          claims more than your saved activity shows.
+          Mastery status and recommendations come only from your saved answers,
+          by fixed rules, and each one says why.
         </p>
       </div>
 
@@ -114,11 +113,37 @@ export default async function HomePage() {
           )}
         </Card>
         <Card title="Needs attention">
-          <p>
-            Recommendations will explain why they appear. There is no learning
-            data to base any on yet.
-          </p>
+          {attention.length === 0 ? (
+            <p>
+              {snapshot.activity.totalAnswers === 0
+                ? "There is no learning data to base advice on yet."
+                : "No skill shows a weakness pattern right now."}
+            </p>
+          ) : (
+            <p>
+              {attention
+                .map(([id]) => catalog.competencies.find((c) => c.id === id)?.title)
+                .join("; ")}
+            </p>
+          )}
         </Card>
+        {top && (
+          <Card title="Recommended next">
+            <p className="font-semibold text-ink">{top.title}</p>
+            <p>Why: {top.reason}</p>
+            <Link
+              href={top.href}
+              className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-hover"
+            >
+              {top.cta}
+            </Link>
+            <p>
+              <Link className="underline" href="/progress">
+                See all of Progress
+              </Link>
+            </p>
+          </Card>
+        )}
       </div>
 
       <Card title="What works today">
@@ -129,6 +154,7 @@ export default async function HomePage() {
           <li>Practice questions with explained answers, saved as evidence</li>
           <li>Lesson completion, kept separate from mastery</li>
           <li>Spaced review and an evidence-based mastery status</li>
+          <li>Progress page with explained recommendations, and weakness-aware Practice</li>
           <li>Honest content status labels and a competency map</li>
           <li>Version history under About &amp; Changelog</li>
         </ul>

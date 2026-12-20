@@ -11,8 +11,33 @@ The format follows the principles of [Keep a Changelog](https://keepachangelog.c
 
 ### Planned
 
-- Phase 3, part 2 (App 0.5.0): weakness signals, difficulty rules, explainable recommendations, and the Learning Intelligence Center.
+- Phase 4: Game Zone and Simulation Lab.
 
+## [App 0.5.0] - 2026-12-20
+
+Phase 3, part 2: weakness detection, explainable recommendations, the Learning Intelligence Center and weakness-aware Practice. No database migration: everything is derived from saved answers on read.
+
+### Added
+
+- Progress page (Learning Intelligence Center): recommended next actions with a reason each, strengths, skills needing attention, skills needing polish, retention estimate with confidence, consistency over the last 7 days, evidence coverage, and a plain-language guide to the rules. No opaque scores.
+- Weakness signals per skill (low recent accuracy, declining accuracy, repeated misses on one question, overdue reviews, fading retention). The level is "watch" for one accuracy signal and "attention" only when two agree; a single mistake never triggers one, and overdue reviews alone are not a weakness.
+- Error taxonomy per question: confusion between two items, memory lapse, knowledge gap, possibly careless, and "Unknown / not enough evidence". A label appears only when a rule finds supporting evidence; guesses are marked uncertain.
+- Difficulty rule that changes which questions are chosen, never how they are marked: extra support (recognition questions first, more repeats) after repeated misses, challenge (recall first) only with enough evidence and proficiency, otherwise standard.
+- Practice page: a deterministic session of 10 built from lessons you have started. It favours due and weak items, avoids repeating an item, caps one question kind at 60%, adds a little mixed retrieval from strong skills, and shows why each question was chosen.
+- Rule-based recommendations: due reviews, weak skills, prerequisite gaps, continuing a lesson, the next lesson, and polishing proficient skills, each with a plain-language reason and a link.
+- Home shows the top recommendation with its reason and which skills need attention.
+- Tests for the error taxonomy, weakness signals, difficulty rule, selection (determinism, no duplicates, balance, mixed retrieval), recommendations and activity (27), and architecture decision record 0005.
+
+### Changed
+
+- Practice and Progress are now available navigation areas.
+- Home copy no longer says recommendations are not built.
+
+### Known limitations
+
+- Days are grouped in Asia/Tokyo time because there is no timezone setting yet.
+- The daily study plan is not built; `daily_study_minutes` is still unused.
+- Thresholds are conservative defaults awaiting real use. All content is still Provisional.
 ## [App 0.4.0] - 2026-12-19
 
 Phase 3, part 1: spaced review and the first mastery model. Recommendations and the Learning Intelligence Center follow in 0.5.0.
