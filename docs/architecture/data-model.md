@@ -25,6 +25,10 @@ The specification (section 9.1) lists about 35 conceptual entities. SNS builds t
 
 Curriculum content (lessons, questions, scenarios) is developer-managed and loaded by repeatable, non-destructive seed scripts. Seeding never touches learning history.
 
+## Phase 3 (part 2): no new tables
+
+Weakness signals, error types, difficulty decisions, recommendations, activity and coverage are derived on read from `question_response`, `competency_evidence`, `review_item` and `lesson_progress`. Nothing is stored, so they cannot drift from the evidence. If a later phase needs history of these insights (trends over months), a snapshot table can be added then.
+
 ## Implemented in Phase 3 (part 1)
 
 - `review_item`: the current schedule for one question per owner (ease, interval, repetitions, lapses, due time). Primary key is owner plus question ID.

@@ -16,17 +16,17 @@ Source of truth in code: `src/modules/navigation/routes.ts`. A test fails if an 
 | `/learn/competencies` | Owner | Competency map with prerequisites |
 | `/references` | Owner | Content release, status meanings, references |
 | `/review` | Owner | Review queue, due and "review anyway" sessions, per-skill summary |
+| `/practice` | Owner | Weakness-aware mixed session with a reason per question |
+| `/progress` | Owner | Learning Intelligence Center: recommendations, strengths, weaknesses, retention, consistency, coverage |
 
 ## Planned
 
 | Area | Label | Phase | Notes |
 | --- | --- | --- | --- |
 | Learn (exercises) | 学習 | 2 | Learning Studio, exercises, saved progress |
-| Practice | 練習 | 3 | Balanced, weakness-aware deliberate practice |
 | Simulate | シミュレーション | 4 | Deterministic branching scenarios |
 | Game Zone | ゲーム | 4 | Optional; never gates progress |
 | Exams | 試験 | 5 | Blueprints, timed attempts, readiness with coverage |
-| Progress | 進捗 | 3 | Explainable strengths, weaknesses, recommendations |
 
 Japanese labels are interface text, not verified curriculum content.
 
